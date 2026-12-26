@@ -938,6 +938,10 @@ try{
  const saved=JSON.parse(localStorage.getItem(progressCookie)||'{}');
  if(Array.isArray(saved.visited)){
    visitedSteps=visitedSteps.map((_,index)=>new Set(saved.visited[index]||[]));
+   if(saved.virtueTourVersion!==2){
+     const oldToNew=[1,2,3,7,8,9,10,4,5,11,12,13,6,14,15,16,17,18,19,20,21,22,23,24,25,26];
+     visitedSteps[0]=new Set([...visitedSteps[0]].map(step=>oldToNew[step-1]).filter(Boolean));
+   }
    if(saved.schemaTourVersion!==2){
      visitedSteps[2]=new Set([...visitedSteps[2]]
        .filter(step=>step<=3||step>=17&&step<=45)
