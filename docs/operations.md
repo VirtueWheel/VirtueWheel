@@ -39,6 +39,10 @@ Review screenshots in screenshots/ or download wheel-review from the Actions run
 | Use the Virtues | self-assessment.html, assessment-guide.md, assessment-prompt.md | Prompt and graphic inventory. Test clipboard fallback and review prompts against current teachings |
 | Compatibility | simplicity.html, graphics/ | 36 parseable SVGs. Check links from older material and exports |
 
+## Introductory tutorial pacing
+
+The first six slides establish the color analogy and reveal all twelve virtues. The 100-attribute list and three stories, followed by the six complementary-pair examples, come afterward. From the basic wheel through the example group, use **Skip examples** to continue to child-like and mature virtues. The slide index still allows direct access to every example. The 100-word animation now runs in approximately eight seconds. Existing Level 1 visited-step numbers migrate to the reordered positions; completion and other levels are unchanged. To roll back, revert the pacing change; completed levels remain valid, though visited Level 1 markers from the new order would need reverse migration.
+
 ## Copyright and permissions
 
 The controlling repository notice is [LICENSE.md](../LICENSE.md): © 2010–2026 Kip M. Twitchell and Abby Twitchell Platt. All rights reserved. The original project content and source code are not offered under an open-source license. Public GitHub access is subject to GitHub’s terms; the visitor-facing policy permits personal noncommercial study, including use of the provided conversation guide and graphics with AI. Preserve item-specific dates and third-party attributions. Review copyright ownership/licensing before adding material; record source and rights status in the conversion register or editorial review notes. Do not claim ownership of third-party content. Copyright does not reserve general concepts, facts, or other non-copyrightable material. The standard Developer Certificate of Origin (DCO) assumes an open-source license and is not the contribution policy for this proprietary project. Retain required Wheel regression and other branch protections; verify contributions' rights with the owners before merge.

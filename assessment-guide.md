@@ -277,45 +277,45 @@ Find red and look across the center to green. Colors half a turn apart are calle
 
 Could a color wheel help us organize virtues? How would we give each virtue a place and still value them all?
 
-### 4. A list of 100 attributes
-
-From a list of 100 attributes, which would you choose first? Think of someone who did something you find difficult. Which quality helped them do it?
-
-### 5. Kindness makes the first visit
-
-At a church meeting, Ben had something to say about every person who needed help. He had already visited each home that week. What did his kindness let him see before anyone asked him to act?
-
-### 6. Diligence gives a hard problem a next step
-
-Near the end of meetings, Glen would bring up poverty again. When the group agreed on something it could do, he put it on his list alongside the urgent work and did it. What might have slipped away without his diligence?
-
-### 7. Compassion helps someone feel understood
-
-As a wilderness guide, Abby worked with young people who struggled with learning. She knew from her own schooling what that could feel like. What could she offer a discouraged young person because she had struggled too?
-
-### 8. A place for every color
+### 4. A place for every color
 
 Find red, yellow, and blue on the wheel. Now look at the colors between them. Could three virtues help us see where the others belong?
 
-### 9. The primary virtues
+### 5. The primary virtues
 
 If red stood for Love, yellow for Hope, and blue for Faith, what might we place across from each one?
 
-### 10. Principle across from Love
+### 6. The basic virtue wheel
+
+Love, Hope, and Faith anchor the wheel. Principle, Honesty, and Humility sit across from them. Six more virtues fill the spaces between. All twelve have a place, and each has tints and shades: think of Mercy and Justice alongside Love.
+
+### 7. A list of 100 attributes
+
+From a list of 100 attributes, which would you choose first? Think of someone who did something you find difficult. Which quality helped them do it?
+
+### 8. Kindness makes the first visit
+
+At a church meeting, Ben had something to say about every person who needed help. He had already visited each home that week. What did his kindness let him see before anyone asked him to act?
+
+### 9. Diligence gives a hard problem a next step
+
+Near the end of meetings, Glen would bring up poverty again. When the group agreed on something it could do, he put it on his list alongside the urgent work and did it. What might have slipped away without his diligence?
+
+### 10. Compassion helps someone feel understood
+
+As a wilderness guide, Abby worked with young people who struggled with learning. She knew from her own schooling what that could feel like. What could she offer a discouraged young person because she had struggled too?
+
+### 11. Principle across from Love
 
 Suppose someone you love asks you to keep a secret that could hurt someone else. What promise could you honestly make? Try placing Principle across from Love as you consider how to care for both people.
 
-### 11. Humility across from Faith
+### 12. Humility across from Faith
 
 Think of a time you felt confident enough to act, and someone saw something you had missed. What would it take to hear them out? Perhaps Humility gives Faith room to learn.
 
-### 12. Honesty across from Hope
+### 13. Honesty across from Hope
 
 Imagine hoping to finish something by Friday. On Thursday you see how much work remains. Could an honest account help you choose a next step worth hoping for?
-
-### 13. The basic virtue wheel
-
-With six places marked, what might fit between them? Even a single color has tints and shades. Imagine how Mercy or Justice might change the way you keep a promise.
 
 ### 14. Meekness and Courage
 
