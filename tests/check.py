@@ -75,6 +75,25 @@ with sync_playwright() as p:
   assert t.evaluate('virtueNames')==names
   buttons=t.locator('#tutorialLevels button')
   assert buttons.nth(1).is_disabled()
+  buttons.nth(0).click()
+  index=t.locator('#tutorialSteps a')
+  assert index.all_text_contents()[:10]==[
+   'The color wheel','Complementary colors','What are the most important virtues?',
+   'A place for every color','The primary virtues','The basic virtue wheel',
+   'A list of 100 attributes','Kindness makes the first visit',
+   'Diligence gives a hard problem a next step','Compassion helps someone feel understood']
+  for step in range(1,6):
+   t.get_by_role('button',name='Next',exact=True).click()
+   assert index.nth(step).get_attribute('aria-current')=='step'
+  assert t.locator('#heading').inner_text()=='The basic virtue wheel'
+  assert t.locator('#schemaScene > g').count()>=12
+  t.screenshot(path=out/f'opening-twelve-{w}.png',animations='disabled')
+  t.get_by_role('button',name='Skip examples',exact=True).click()
+  assert t.locator('#heading').inner_text()=='Child-like virtues and virtues of maturity'
+  assert index.nth(16).get_attribute('aria-current')=='step'
+  t.get_by_role('button',name='Back',exact=True).click()
+  assert t.locator('#heading').inner_text()=='Joy and Reverence'
+  t.get_by_role('button',name='Return to wheel',exact=True).click()
   for level in range(3):
    buttons.nth(level).click()
    steps=t.locator('#tutorialSteps a')
@@ -118,6 +137,16 @@ with sync_playwright() as p:
   assert t.evaluate('groups.map((rows,m)=>rows.flatMap((_,i)=>entries(m,i)).length)')==[60,18,24,36]
   capture(t,f'assess-{w}')
   t.close()
+ t=page(390,844)
+ t.goto(base)
+ t.evaluate("localStorage.setItem('virtueWheelTutorials',JSON.stringify({completed:1,visited:[[1,4,5,8,9,13,26],[2],[3]],schemaTourVersion:2}))")
+ t.reload()
+ assert t.evaluate('completedLevel')==1
+ assert t.evaluate('visitedSteps.map(set=>[...set])')==[[1,7,8,4,5,6,26],[2],[3]]
+ t.evaluate('saveTutorialProgress()')
+ t.reload()
+ assert t.evaluate('visitedSteps.map(set=>[...set])')==[[1,7,8,4,5,6,26],[2],[3]]
+ t.close()
  t=page(390,844)
  def click(s):t.get_by_text(s,exact=True).first.click()
  t.goto(base+'assess.html')
