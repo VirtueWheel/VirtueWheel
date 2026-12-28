@@ -60,3 +60,7 @@ For a regression freeze promotion. Branch from main, revert the faulty release m
 ## Hosting handoff
 
 For automated previews connect only this repository to Cloudflare Pages. Disable automatic production publishing there, allow previews for develop and feature branches, set build command python3 scripts/stage.py and output dist. Test preview access controls on the preview URL and branch aliases before inviting reviewers. Map test.virtuewheel.com only to the tested develop alias after verifying DNS ownership and access controls. Confirm no apex or WordPress DNS changes. Keep the snapshot until the replacement works. Do not put credentials in the repo.
+
+## Character tutorial preview
+
+The standalone `character.html` is an exploratory fourth tutorial linked from the home page and included in the staged preview. It uses fictional examples and conceptual diagrams only; it does not change existing tutorial progress, assessment scores, or saved responses. Rollback: revert the feature PR. No production release is authorized by this preview.
