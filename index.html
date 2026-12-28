@@ -54,6 +54,7 @@
 #wheelStage.launched #wheelPoster{opacity:0}
 #wheelStage:not(.launched) #wheel{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#wheelPoster{transition:none}}
+#wheelStage #wheel.characterScene{overflow:hidden;clip-path:inset(0)}
 #wheelStage #wheel.beliefClose{overflow:hidden;border-radius:10px;background:#fffdf9}
 #actions .tourStart{width:100%;justify-content:center;background:#24453b;color:white;font-weight:600}
 #tourCount{font-size:.85rem;color:#456255}
@@ -1204,7 +1205,7 @@ const characterSlides=[
  ['What is character?','Character is the subject. The Virtue Wheel is the model. Personal transformation is the study of how character changes.','The wheel gives us a common language for describing moral experience. It is not a picture of any one person.','reference'],
  ['Virtues, vices and agency','Remember the cylinder: virtues above, vices below, and agency between them.','We can choose how to respond to a circumstance. The two wheels describe possible responses, not the proportions of someone’s character.','cylinder'],
  ['A particular area of life','Imagine a person at work who is driven by the need to be right and the fear of criticism. They may also work diligently.','In this fictional example, Pride and Fear dominate. Love and Principle have relatively little influence in this setting. In another setting, the same person might be very different.','field'],
- ['A different shape','The moral character field need not resemble either wheel.','The reference positions stay fixed, but the areas of influence can be irregular, overlap and change. A small area is not proof of a weak virtue, and blank space is not a measured absence.','morph'],
+ ['A different shape','The moral character field need not resemble either wheel.','The reference positions and colors stay fixed, including the inverted vice colors. Dashed outlines identify vice regions. Areas of influence can be irregular, overlap and change. A small area is not proof of a weak virtue, and blank space is not a measured absence.','morph'],
  ['Circumstances and opportunities','A colleague questions the person’s proposal in a meeting.','The criticism is a circumstance, not part of character. The person’s response may open or close opportunities for collaboration.','environment'],
  ['One point in the field','Focus on this one experience. The person feels threatened by the criticism.','A point represents a localized experience within the larger character field, not the person’s entire character.','point'],
  ['Emotional energy','The emotion may be mild or intense. Its energy can support different responses.','The circle grows around the same point. Its diameter illustrates reported emotional intensity; it does not determine the direction of the response.','energy'],
@@ -1223,17 +1224,47 @@ function characterTourView(){
  const label=(g,x,y,t,size=15)=>tourLabel(g,x,y,t,size);
  const line=(g,x,y,x2,y2,color='#315748',dash='')=>shape('line',{x1:x,y1:y,x2,y2,stroke:color,'stroke-width':2,'stroke-dasharray':dash},g);
  const arrow=(g,x,y,x2,y2,color='#315748')=>{line(g,x,y,x2,y2,color);let a=Math.atan2(y2-y,x2-x);shape('path',{d:'M'+x2+' '+y2+' L'+(x2-11*Math.cos(a-.5))+' '+(y2-11*Math.sin(a-.5))+' L'+(x2-11*Math.cos(a+.5))+' '+(y2-11*Math.sin(a+.5))+' Z',fill:color},g)};
- const reference=(g,full=false)=>{shape('circle',{cx:220,cy:220,r:186,fill:'#f5f1e8',stroke:'#9baba4','stroke-dasharray':full?'':'4 4'},g);positions.forEach((row,i)=>{if(full)shape('path',{d:sector(i,186),fill:row[2],stroke:'#fffdf7'},g);else{const q=point(186,i*30+15);line(g,220,220,...q,'#d9d9cd')}const q=point(full?150:192,i*30);const t=label(g,q[0],q[1]+4,virtueNames[i],full?12:10);if(full)t.setAttribute('fill',row[3])});if(full){shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g);label(g,220,225,'Virtues')}};
- const lobe=(g,i,r,w,color,opacity=1)=>{let a=i*30,q=point(r,a),l=point(r*.72,a-w),h=point(r*.72,a+w),u=point(r*.22,a-w*1.5),v=point(r*.22,a+w*1.5);return shape('path',{d:'M220 220 Q'+u+' '+l+' Q'+q+' '+q+' Q'+q+' '+h+' Q'+v+' 220 220 Z',fill:color,opacity,stroke:color,'stroke-width':1},g)};
- const field=(g,t=0,quality=false)=>{reference(g);const mix=(a,b)=>a+(b-a)*t;
- if(quality){lobe(g,0,mix(140,85),32,'#ed192c',mix(.45,.95));lobe(g,6,mix(45,150),32,'#229347',mix(.45,.95));label(g,220,220-mix(140,85)*.65,'Love',13);label(g,220,220+mix(45,150)*.7,'Principle',13);return}
- lobe(g,6,mix(175,48),46,'#66566f',.8);lobe(g,2,mix(155,42),37,'#66566f',.72);lobe(g,9,mix(83,100),24,positions[9][2],.8);lobe(g,0,mix(28,92),22,positions[0][2],.8);lobe(g,6,mix(23,103),18,positions[6][2],.8);lobe(g,7,mix(15,142),27,positions[7][2],.85);lobe(g,2,mix(15,100),20,positions[2][2],.85);
- if(t<.65){label(g,220,345,'Pride',15);label(g,335,153,'Fear',15)}else{label(g,150,305,'Courage',13);label(g,305,172,'Humility',13)}
+ const reference=(g,full=false)=>{
+   // Same inner virtue / inverted-color outer vice relationship as primaryViceDiagram.
+   positions.forEach((row,i)=>{
+     shape('path',{d:sector(i,207),fill:positions[(i+6)%12][2],opacity:full?1:.13,stroke:'#fbf8f1','stroke-width':1},g);
+     shape('path',{d:sector(i,151),fill:row[2],opacity:full?1:.16,stroke:'#fbf8f1','stroke-width':1},g);
+     if(full){let q=point(113,i*30);let t=label(g,q[0],q[1]+4,virtueNames[i],12);t.setAttribute('fill',row[3]);}
+   });
+   shape('circle',{cx:220,cy:220,r:52,fill:'#fffdf9',stroke:'#9baba4'},g);
+   if(full){label(g,220,225,'Agency',15);for(const [i,name] of [[6,'Pride'],[2,'Fear'],[10,'Despair']]){let q=point(180,i*30);let t=label(g,q[0],q[1]+4,name,13);t.setAttribute('fill',positions[(i+6)%12][3]);}}
+ };
+ const lobe=(g,i,r,w,color,opacity=1,vice=false)=>{
+   let a=i*30,q=point(r,a),l=point(r*.83,a-w),h=point(r*.83,a+w),u=point(48,a-w*1.25),v=point(48,a+w*1.25);
+   return shape('path',{d:'M220 220 Q'+u+' '+l+' Q'+q+' '+q+' Q'+q+' '+h+' Q'+v+' 220 220 Z',fill:color,opacity,stroke:vice?'#303831':color,'stroke-width':vice?2:1,'stroke-dasharray':vice?'5 3':''},g);
+ };
+ const field=(g,t=0,quality=false)=>{
+   reference(g);const mix=(a,b)=>a+(b-a)*t;
+   const names=shape('g',{},g);
+   const tag=(i,r,name,ink='#233c38')=>{let q=point(r,i*30);let n=label(names,q[0],q[1]+4,name,14);n.setAttribute('fill',ink);n.setAttribute('paint-order','stroke');n.setAttribute('stroke','#fffdf9');n.setAttribute('stroke-width',3);};
+   if(quality){
+     lobe(g,0,mix(165,100),32,positions[0][2],mix(.45,1));
+     lobe(g,6,mix(65,175),32,positions[6][2],mix(.45,1));
+     tag(0,105,'Love');tag(6,110,'Principle');
+   }else{
+     // Vices retain the complementary colors used in the earlier vice tutorial.
+     lobe(g,6,mix(205,70),44,positions[0][2],.86,true);
+     lobe(g,2,mix(190,65),34,positions[8][2],.83,true);
+     lobe(g,9,mix(105,125),24,positions[9][2],.85);
+     lobe(g,0,mix(25,105),22,positions[0][2],.85);
+     lobe(g,6,mix(24,120),19,positions[6][2],.9);
+     lobe(g,7,mix(18,175),28,positions[7][2],.95);
+     lobe(g,2,mix(18,125),20,positions[2][2],.9);
+     if(t<.65){tag(6,155,'Pride');tag(2,145,'Fear');tag(9,100,'Diligence');}
+     else{tag(7,138,'Courage');tag(2,105,'Humility');tag(6,105,'Principle');tag(0,90,'Love');}
+   }
+   shape('circle',{cx:220,cy:220,r:30,fill:'#fffdf9',stroke:'#9baba4'},g);
+   label(g,220,224,'Agency',10);g.append(names);
  };
  const group=shape('g',{},scene);
  if(art==='reference'){reference(group,true)}
  else if(art==='cylinder'){
- const floor=(y,virtue)=>{let g=shape('g',{transform:'translate(220 '+y+') scale(.88 .30) translate(-220 -220)'},group);positions.forEach((row,i)=>shape('path',{d:sector(i,186),fill:virtue?row[2]:'#d4d1ca',stroke:'#fffdf7','stroke-width':2},g));shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g)};
+ const floor=(y,virtue)=>{let g=shape('g',{transform:'translate(220 '+y+') scale(.88 .30) translate(-220 -220)'},group);positions.forEach((row,i)=>shape('path',{d:sector(i,186),fill:virtue?row[2]:positions[(i+6)%12][2],stroke:'#fffdf7','stroke-width':2},g));shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g)};
  floor(330,false);line(group,56,105,56,330,'#9baba4');line(group,384,105,384,330,'#9baba4');floor(105,true);shape('ellipse',{cx:220,cy:220,rx:164,ry:56,fill:'#fffdf7','fill-opacity':.65,stroke:'#315748','stroke-dasharray':'5 4'},group);label(group,220,105,'Virtues');label(group,220,225,'Agency');label(group,220,335,'Vices');
  }else if(art==='belief'){
  const fieldGroup=shape('g',{opacity:.18},group);field(fieldGroup);shape('path',{d:'M40 100 Q110 55 190 90 T400 80 L400 115 Q280 150 190 120 T40 135Z',fill:'#a9cdb2',stroke:'#315748'},group);shape('path',{d:'M40 300 Q110 335 210 295 T400 310 L400 340 Q290 320 210 330 T40 335Z',fill:'#b8a9bf',stroke:'#66566f'},group);label(group,220,65,'Atoning beliefs');label(group,220,365,'Shame beliefs');shape('circle',{cx:220,cy:220,r:58,fill:'#e5c56d','fill-opacity':.3,stroke:'#987527'},group);label(group,220,225,'Agency');
@@ -1244,7 +1275,7 @@ function characterTourView(){
  if(art==='environment'){arrow(group,10,105,85,155);label(group,70,92,'Criticism',13);arrow(group,355,290,425,340);label(group,370,365,'Opportunity?',13)}
  if(['point','energy','choice','direction'].includes(art)){
  const x=292,y=175;let ring=shape('circle',{cx:x,cy:y,r:art==='point'?5:52,fill:'#e5c56d','fill-opacity':.35,stroke:'#987527','stroke-width':2},group);shape('circle',{cx:x,cy:y,r:5,fill:'#233c38'},group);
- if(art==='point')playWhileReading(1800,ms=>{const t=Math.min(1,ms/1800);group.setAttribute('transform','translate('+(220*t)+' '+(220*t)+') scale('+(1+.45*t)+') translate('+(-292*t)+' '+(-175*t)+')')});
+ if(art==='point')playWhileReading(1800,ms=>{const t=Math.min(1,ms/1800);const scale=1+.35*t;group.setAttribute('transform','translate('+(x+(220-x)*t)+' '+(y+(220-y)*t)+') scale('+scale+') translate('+(-x)+' '+(-y)+')')});
  if(art==='energy')playWhileReading(1800,ms=>ring.setAttribute('r',8+44*ms/1800));
  if(art==='choice'||art==='direction'){if(characterChoice!=='vice')arrow(group,x,y,180,260,'#298e80');if(characterChoice!=='virtue')arrow(group,x,y,260,325,'#66566f');label(group,150,280,'Ask and listen',13);label(group,300,345,'Dismiss',13)}
  }
@@ -2234,6 +2265,7 @@ function render(){
  const close=mode==='schema'&&guidedBeliefs&&!schemaIntro&&schemaIndex!==null;
  $('wheel').setAttribute('viewBox',close?'119 1 202 124':'0 0 440 440');
  $('wheel').classList.toggle('beliefClose',close);
+ $('wheel').classList.toggle('characterScene',mode==='characterTour');
  const beliefGraphic=mode==='schemaText';
  const launched=mode!=='poster';
  $('wheelStage').classList.toggle('launched',launched);
