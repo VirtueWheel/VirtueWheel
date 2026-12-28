@@ -63,4 +63,4 @@ For automated previews connect only this repository to Cloudflare Pages. Disable
 
 ## Character tutorial preview
 
-The standalone `character.html` is an exploratory fourth tutorial linked from the home page and included in the staged preview. It uses fictional examples and conceptual diagrams only; it does not change existing tutorial progress, assessment scores, or saved responses. Rollback: revert the feature PR. No production release is authorized by this preview.
+The exploratory fourth tutorial now runs in the existing index.html tutorial engine (index.html?view=character). The former character.html preview redirects to it. It uses the existing slide index, navigation and animation helpers; completion does not unlock an additional interactive layer. It uses fictional examples and conceptual diagrams only; it does not change existing tutorial progress, assessment scores, or saved responses. Rollback: revert the feature PR. No production release is authorized by this preview.
