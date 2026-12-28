@@ -1223,7 +1223,7 @@ function characterTourView(){
  const label=(g,x,y,t,size=15)=>tourLabel(g,x,y,t,size);
  const line=(g,x,y,x2,y2,color='#315748',dash='')=>shape('line',{x1:x,y1:y,x2,y2,stroke:color,'stroke-width':2,'stroke-dasharray':dash},g);
  const arrow=(g,x,y,x2,y2,color='#315748')=>{line(g,x,y,x2,y2,color);let a=Math.atan2(y2-y,x2-x);shape('path',{d:'M'+x2+' '+y2+' L'+(x2-11*Math.cos(a-.5))+' '+(y2-11*Math.sin(a-.5))+' L'+(x2-11*Math.cos(a+.5))+' '+(y2-11*Math.sin(a+.5))+' Z',fill:color},g)};
- const reference=(g,full=false)=>{shape('circle',{cx:220,cy:220,r:186,fill:'#f5f1e8',stroke:'#9baba4','stroke-dasharray':full?'':'4 4'},g);positions.forEach((row,i)=>{if(full)shape('path',{d:sector(i,186),fill:row[2],stroke:'#fffdf7'},g);else{const q=point(186,i*30+15);line(g,220,220,...q,'#d9d9cd')}const q=point(full?150:202,i*30);const t=label(g,q[0],q[1]+4,virtueNames[i],full?12:10);if(full)t.setAttribute('fill',row[3])});if(full){shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g);label(g,220,225,'Virtues')}};
+ const reference=(g,full=false)=>{shape('circle',{cx:220,cy:220,r:186,fill:'#f5f1e8',stroke:'#9baba4','stroke-dasharray':full?'':'4 4'},g);positions.forEach((row,i)=>{if(full)shape('path',{d:sector(i,186),fill:row[2],stroke:'#fffdf7'},g);else{const q=point(186,i*30+15);line(g,220,220,...q,'#d9d9cd')}const q=point(full?150:192,i*30);const t=label(g,q[0],q[1]+4,virtueNames[i],full?12:10);if(full)t.setAttribute('fill',row[3])});if(full){shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g);label(g,220,225,'Virtues')}};
  const lobe=(g,i,r,w,color,opacity=1)=>{let a=i*30,q=point(r,a),l=point(r*.72,a-w),h=point(r*.72,a+w),u=point(r*.22,a-w*1.5),v=point(r*.22,a+w*1.5);return shape('path',{d:'M220 220 Q'+u+' '+l+' Q'+q+' '+q+' Q'+q+' '+h+' Q'+v+' 220 220 Z',fill:color,opacity,stroke:color,'stroke-width':1},g)};
  const field=(g,t=0,quality=false)=>{reference(g);const mix=(a,b)=>a+(b-a)*t;
  if(quality){lobe(g,0,mix(140,85),32,'#ed192c',mix(.45,.95));lobe(g,6,mix(45,150),32,'#229347',mix(.45,.95));label(g,220,220-mix(140,85)*.65,'Love',13);label(g,220,220+mix(45,150)*.7,'Principle',13);return}
@@ -1244,12 +1244,13 @@ function characterTourView(){
  if(art==='environment'){arrow(group,10,105,85,155);label(group,70,92,'Criticism',13);arrow(group,355,290,425,340);label(group,370,365,'Opportunity?',13)}
  if(['point','energy','choice','direction'].includes(art)){
  const x=292,y=175;let ring=shape('circle',{cx:x,cy:y,r:art==='point'?5:52,fill:'#e5c56d','fill-opacity':.35,stroke:'#987527','stroke-width':2},group);shape('circle',{cx:x,cy:y,r:5,fill:'#233c38'},group);
+ if(art==='point')playWhileReading(1800,ms=>{const t=Math.min(1,ms/1800);group.setAttribute('transform','translate('+(220*t)+' '+(220*t)+') scale('+(1+.45*t)+') translate('+(-292*t)+' '+(-175*t)+')')});
  if(art==='energy')playWhileReading(1800,ms=>ring.setAttribute('r',8+44*ms/1800));
  if(art==='choice'||art==='direction'){if(characterChoice!=='vice')arrow(group,x,y,180,260,'#298e80');if(characterChoice!=='virtue')arrow(group,x,y,260,325,'#66566f');label(group,150,280,'Ask and listen',13);label(group,300,345,'Dismiss',13)}
  }
  }
  if(art==='choice'){action('Ask and listen',()=>{characterChoice='virtue';render()});action('Dismiss the criticism',()=>{characterChoice='vice';render()});if(characterChoice){const q=document.createElement('p');q.textContent=characterChoice==='virtue'?'You selected a possible courageous response.':'You selected a possible prideful response.';$('extra').append(q)}}
- if(['morph','energy','transform','quality'].includes(art))action('Replay movement',render);
+ if(['morph','point','energy','transform','quality'].includes(art))action('Replay movement',render);
  action('Back',()=>{if(characterStep===0){activeTutorial=0;setMode('full')}else{characterStep--;render()}});
  tutorialNext(characterStep===characterSlides.length-1?'Finish tutorial':'Next',()=>{if(characterStep===characterSlides.length-1){activeTutorial=0;setMode('full')}else{characterStep++;render()}});
  action('Return to wheel',()=>{activeTutorial=0;setMode('full')});
