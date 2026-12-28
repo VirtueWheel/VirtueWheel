@@ -105,7 +105,7 @@
 #wheelResources[hidden]{display:none}
 #wheelResources a,.wheelLetter{display:block;width:fit-content;padding:.45em 0}
 </style>
-<main><header><h1>The Virtue Wheel</h1></header><p><a href="character.html" style="color:inherit">Preview Tutorial 4 · Character and Personal Transformation</a></p>
+<main><header><h1>The Virtue Wheel</h1></header>
 <div id="wheelStage"><svg id="wheel" tabindex="-1" viewBox="0 0 440 440" role="group" aria-label="Twelve virtues on a fixed color wheel with a rotating cover"><defs><mask id="coverMask"><circle cx="220" cy="220" r="211" fill="white"/><path id="notch" fill="black"/><ellipse id="opening" cx="220" cy="377" rx="43" ry="34" fill="white"/></mask></defs><defs><clipPath id="rim"><path id="outline"/></clipPath></defs><g id="projection" aria-hidden="true">
 <path d="M11 120 A209 67 0 0 0 429 120 V318 A209 67 0 0 1 11 318 Z" fill="#627b72" fill-opacity=".09"/>
 <path d="M11 120V318 M429 120V318" fill="none" stroke="#657c72" stroke-width="2"/>
@@ -177,7 +177,7 @@ function action(label,fn,group,icon){
 }
 
 function isTutorialSlide(){
- return activeTutorial>0&&['tour','schema','schemaTotal','orientation','schemaText','wheelHelp'].includes(mode);
+ return activeTutorial>0&&['tour','schema','schemaTotal','orientation','schemaText','wheelHelp','characterTour'].includes(mode);
 }
 function tutorialNext(label,callback){
  action(label,callback);
@@ -920,12 +920,13 @@ function teachWheel(scene,art,cue,focus){
 }
 
 
-const tutorialNames=['Virtue Wheel','Vice Wheel','Shame Schema'];
+const tutorialNames=['Virtue Wheel','Vice Wheel','Shame Schema','Character and Personal Transformation'];
+let characterStep=0,characterChoice=null;
 const viceStart=slides.findIndex(step=>step[4]==='vice-floor');
 const progressCookie='virtueWheelTutorials';
 let completedLevel=readTutorialProgress();
 let activeTutorial=0;
-let visitedSteps=[new Set(),new Set(),new Set()];
+let visitedSteps=[new Set(),new Set(),new Set(),new Set()];
 try{
  const saved=JSON.parse(localStorage.getItem(progressCookie)||'{}');
  if(Array.isArray(saved.visited)){
@@ -947,6 +948,7 @@ function saveTutorialProgress(){
  try{localStorage.setItem(progressCookie,JSON.stringify({completed:completedLevel,visited:visitedSteps.map(set=>[...set]),schemaTourVersion:2}))}catch{}
 }
 function startTutorial(level){
+ if(level===4){activeTutorial=4;characterStep=0;characterChoice=null;setMode('characterTour');return}
  if(level>completedLevel+1)return;
  activeTutorial=level;
  if(level===3){enterSchema();return}
@@ -1014,6 +1016,7 @@ function openWheelHelp(level){
  window.scrollTo(0,0);
 }
 function tutorialSteps(level){
+ if(level===4)return characterSlides.map(([title],i)=>[title,()=>{characterStep=i;setMode('characterTour')}]);
  const start=level===1?0:viceStart,end=level===1?viceStart:slides.length;
  const steps=level===3?schemaTutorialSteps():slides.slice(start,end)
    .map(([title],index)=>[title,()=>{slide=start+index;setMode('tour')}]);
@@ -1155,7 +1158,7 @@ function levelControls(){
    const start=document.createElement('button');
    start.type='button';
    start.textContent=name;
-   start.disabled=level>completedLevel+1;
+   start.disabled=level!==4&&level>completedLevel+1;
    if(start.disabled)start.textContent+=' 🔒';
    start.onclick=()=>startTutorial(level);
    item.append(start);
@@ -1196,6 +1199,63 @@ function raiseViceWheel(scene){
    upper.querySelectorAll('text').forEach(label=>label.setAttribute('opacity',t));
  });
 }
+
+const characterSlides=[
+ ['What is character?','Character is the subject. The Virtue Wheel is the model. Personal transformation is the study of how character changes.','The wheel gives us a common language for describing moral experience. It is not a picture of any one person.','reference'],
+ ['Virtues, vices and agency','Remember the cylinder: virtues above, vices below, and agency between them.','We can choose how to respond to a circumstance. The two wheels describe possible responses, not the proportions of someone’s character.','cylinder'],
+ ['A particular area of life','Imagine a person at work who is driven by the need to be right and the fear of criticism. They may also work diligently.','In this fictional example, Pride and Fear dominate. Love and Principle have relatively little influence in this setting. In another setting, the same person might be very different.','field'],
+ ['A different shape','The moral character field need not resemble either wheel.','The reference positions stay fixed, but the areas of influence can be irregular, overlap and change. A small area is not proof of a weak virtue, and blank space is not a measured absence.','morph'],
+ ['Circumstances and opportunities','A colleague questions the person’s proposal in a meeting.','The criticism is a circumstance, not part of character. The person’s response may open or close opportunities for collaboration.','environment'],
+ ['One point in the field','Focus on this one experience. The person feels threatened by the criticism.','A point represents a localized experience within the larger character field, not the person’s entire character.','point'],
+ ['Emotional energy','The emotion may be mild or intense. Its energy can support different responses.','The circle grows around the same point. Its diameter illustrates reported emotional intensity; it does not determine the direction of the response.','energy'],
+ ['What do I believe?','The person may believe, “If my proposal is wrong, I am not good enough.” Or, “I am right, so I need not listen.”','The Shame Schema helps us notice beliefs that can shape our response. An atoning alternative might be, “I can accept correction and still have worth.”','belief'],
+ ['Agency within the experience','The same emotion and circumstance can lead to different responses.','Choose a possible response below. Neither emotion nor belief mechanically determines the choice.','choice'],
+ ['The direction of change','A courageous response might be to ask what could be improved. A prideful response might be to dismiss the criticism.','Virtue and vice characterize the direction of the agency exercised. The arrow is a possible response, not a prediction.','direction'],
+ ['From an experience to character','Repeated choices may change the pattern of motivation over time.','As the person practices Courage and Humility, Fear and Pride may become less influential. The graphic illustrates a possible change, not a measured or guaranteed outcome.','transform'],
+ ['Extent and quality','Love and Principle may mature together even when the scope of involvement changes.','Imagine helping a colleague without taking over their responsibility. Care may become more focused and more mature as Principle strengthens. Color clarity and area illustrate distinct proposed qualities.','quality'],
+ ['Understanding our own character','Begin with a particular area of life. Identify the virtues and vices that seem most influential, then explore a specific experience.','Over time, we may better understand our character and the possibilities for change. These illustrations are exploratory, not a validated assessment or a measure of personal worth.','end']
+];
+function characterTourView(){
+ const scene=$('schemaScene');scene.replaceChildren();
+ const [title,caption,detail,art]=characterSlides[characterStep];
+ $('heading').textContent=title;$('caption').textContent=caption;
+ const p=document.createElement('p');p.textContent=detail;$('extra').append(p);
+ const label=(g,x,y,t,size=15)=>tourLabel(g,x,y,t,size);
+ const line=(g,x,y,x2,y2,color='#315748',dash='')=>shape('line',{x1:x,y1:y,x2,y2,stroke:color,'stroke-width':2,'stroke-dasharray':dash},g);
+ const arrow=(g,x,y,x2,y2,color='#315748')=>{line(g,x,y,x2,y2,color);let a=Math.atan2(y2-y,x2-x);shape('path',{d:'M'+x2+' '+y2+' L'+(x2-11*Math.cos(a-.5))+' '+(y2-11*Math.sin(a-.5))+' L'+(x2-11*Math.cos(a+.5))+' '+(y2-11*Math.sin(a+.5))+' Z',fill:color},g)};
+ const reference=(g,full=false)=>{shape('circle',{cx:220,cy:220,r:186,fill:'#f5f1e8',stroke:'#9baba4','stroke-dasharray':full?'':'4 4'},g);positions.forEach((row,i)=>{if(full)shape('path',{d:sector(i,186),fill:row[2],stroke:'#fffdf7'},g);else{const q=point(186,i*30+15);line(g,220,220,...q,'#d9d9cd')}const q=point(full?150:202,i*30);const t=label(g,q[0],q[1]+4,virtueNames[i],full?12:10);if(full)t.setAttribute('fill',row[3])});if(full){shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g);label(g,220,225,'Virtues')}};
+ const lobe=(g,i,r,w,color,opacity=1)=>{let a=i*30,q=point(r,a),l=point(r*.72,a-w),h=point(r*.72,a+w),u=point(r*.22,a-w*1.5),v=point(r*.22,a+w*1.5);return shape('path',{d:'M220 220 Q'+u+' '+l+' Q'+q+' '+q+' Q'+q+' '+h+' Q'+v+' 220 220 Z',fill:color,opacity,stroke:color,'stroke-width':1},g)};
+ const field=(g,t=0,quality=false)=>{reference(g);const mix=(a,b)=>a+(b-a)*t;
+ if(quality){lobe(g,0,mix(140,85),32,'#ed192c',mix(.45,.95));lobe(g,6,mix(45,150),32,'#229347',mix(.45,.95));label(g,220,220-mix(140,85)*.65,'Love',13);label(g,220,220+mix(45,150)*.7,'Principle',13);return}
+ lobe(g,6,mix(175,48),46,'#66566f',.8);lobe(g,2,mix(155,42),37,'#66566f',.72);lobe(g,9,mix(83,100),24,positions[9][2],.8);lobe(g,0,mix(28,92),22,positions[0][2],.8);lobe(g,6,mix(23,103),18,positions[6][2],.8);lobe(g,7,mix(15,142),27,positions[7][2],.85);lobe(g,2,mix(15,100),20,positions[2][2],.85);
+ if(t<.65){label(g,220,345,'Pride',15);label(g,335,153,'Fear',15)}else{label(g,150,305,'Courage',13);label(g,305,172,'Humility',13)}
+ };
+ const group=shape('g',{},scene);
+ if(art==='reference'){reference(group,true)}
+ else if(art==='cylinder'){
+ const floor=(y,virtue)=>{let g=shape('g',{transform:'translate(220 '+y+') scale(.88 .30) translate(-220 -220)'},group);positions.forEach((row,i)=>shape('path',{d:sector(i,186),fill:virtue?row[2]:'#d4d1ca',stroke:'#fffdf7','stroke-width':2},g));shape('circle',{cx:220,cy:220,r:53,fill:'#fffdf7'},g)};
+ floor(330,false);line(group,56,105,56,330,'#9baba4');line(group,384,105,384,330,'#9baba4');floor(105,true);shape('ellipse',{cx:220,cy:220,rx:164,ry:56,fill:'#fffdf7','fill-opacity':.65,stroke:'#315748','stroke-dasharray':'5 4'},group);label(group,220,105,'Virtues');label(group,220,225,'Agency');label(group,220,335,'Vices');
+ }else if(art==='belief'){
+ const fieldGroup=shape('g',{opacity:.18},group);field(fieldGroup);shape('path',{d:'M40 100 Q110 55 190 90 T400 80 L400 115 Q280 150 190 120 T40 135Z',fill:'#a9cdb2',stroke:'#315748'},group);shape('path',{d:'M40 300 Q110 335 210 295 T400 310 L400 340 Q290 320 210 330 T40 335Z',fill:'#b8a9bf',stroke:'#66566f'},group);label(group,220,65,'Atoning beliefs');label(group,220,365,'Shame beliefs');shape('circle',{cx:220,cy:220,r:58,fill:'#e5c56d','fill-opacity':.3,stroke:'#987527'},group);label(group,220,225,'Agency');
+ }else if(art==='transform'||art==='quality'||art==='morph'){
+ playWhileReading(2200,ms=>{group.replaceChildren();let t=Math.max(0,Math.min(1,(ms-250)/1750));if(art==='morph'){const ref=shape('g',{opacity:1-t},group);reference(ref,true);const f=shape('g',{opacity:t},group);field(f)}else field(group,t,art==='quality')});
+ }else{
+ field(group,art==='end'?1:0);
+ if(art==='environment'){arrow(group,10,105,85,155);label(group,70,92,'Criticism',13);arrow(group,355,290,425,340);label(group,370,365,'Opportunity?',13)}
+ if(['point','energy','choice','direction'].includes(art)){
+ const x=292,y=175;let ring=shape('circle',{cx:x,cy:y,r:art==='point'?5:52,fill:'#e5c56d','fill-opacity':.35,stroke:'#987527','stroke-width':2},group);shape('circle',{cx:x,cy:y,r:5,fill:'#233c38'},group);
+ if(art==='energy')playWhileReading(1800,ms=>ring.setAttribute('r',8+44*ms/1800));
+ if(art==='choice'||art==='direction'){if(characterChoice!=='vice')arrow(group,x,y,180,260,'#298e80');if(characterChoice!=='virtue')arrow(group,x,y,260,325,'#66566f');label(group,150,280,'Ask and listen',13);label(group,300,345,'Dismiss',13)}
+ }
+ }
+ if(art==='choice'){action('Ask and listen',()=>{characterChoice='virtue';render()});action('Dismiss the criticism',()=>{characterChoice='vice';render()});if(characterChoice){const q=document.createElement('p');q.textContent=characterChoice==='virtue'?'You selected a possible courageous response.':'You selected a possible prideful response.';$('extra').append(q)}}
+ if(['morph','energy','transform','quality'].includes(art))action('Replay movement',render);
+ action('Back',()=>{if(characterStep===0){activeTutorial=0;setMode('full')}else{characterStep--;render()}});
+ tutorialNext(characterStep===characterSlides.length-1?'Finish tutorial':'Next',()=>{if(characterStep===characterSlides.length-1){activeTutorial=0;setMode('full')}else{characterStep++;render()}});
+ action('Return to wheel',()=>{activeTutorial=0;setMode('full')});
+ showTutorialSteps(characterStep+1);tourCount('Character and Personal Transformation · Slide '+(characterStep+1)+' of '+characterSlides.length);
+}
+
 function tourView(){
  const [title,caption,art,focus,cue]=slides[slide],scene=$('schemaScene');
  scene.replaceChildren();
@@ -2182,13 +2242,14 @@ function render(){
    $('heading').textContent='';$('caption').textContent='';
    $('actions').replaceChildren();
    action('Launch the wheel',()=>setMode('intro'));
+    action('Character and Personal Transformation · Tutorial 4',()=>startTutorial(4));
    action('Use the Virtues',()=>location.href='self-assessment.html');
    return;
  }
  $('wheel').removeAttribute('inert');
  $('wheel').classList.toggle('introduction',mode==='intro');
  $('wheel').classList.remove('primary-colors');
- $('wheel').classList.toggle('schema',mode==='schema'||mode==='orientation'||mode==='schemaTotal'||mode==='wheelHelp'||mode==='tour'||beliefGraphic||(mode==='patterns'&&['recap','beliefs'].includes(patternPage)));
+ $('wheel').classList.toggle('schema',mode==='schema'||mode==='orientation'||mode==='schemaTotal'||mode==='wheelHelp'||mode==='tour'||mode==='characterTour'||beliefGraphic||(mode==='patterns'&&['recap','beliefs'].includes(patternPage)));
  $('wheel').classList.toggle('tilt',mode==='vice'&&!ringReady);$('wheel').classList.toggle('ring',mode==='vice'&&ringReady);$('guide').removeAttribute('d');
  const label=$('hubLabel');
  label.textContent=mode==='hub' && topic===foundationTopic ? '' : mode==='hub' && topic ? topic : 'Virtues';
@@ -2216,6 +2277,7 @@ function render(){
  $('opening').setAttribute('fill',open?'black':'white');$('flap').setAttribute('fill',open?'transparent':'#d1d8cc');
  [...$('sectors').children].forEach((g,k)=>{let group=k%4===0?1:k%2===0?2:3;g.style.opacity=mode==='intro' && phase && group!==phase?.22:1;g.firstChild.setAttribute('stroke',mode==='full'&&angle!==null&&k===i?'#233c38':'none');g.firstChild.setAttribute('stroke-width',3)});
  if(mode==='full'){if(!completedLevel){$('wheel').setAttribute('inert','');$('heading').textContent='Level 1 · Virtue Wheel';$('caption').textContent='Complete the tutorial to unlock the clickable wheel.';levelControls();return}unlockedLayerControls(angle===null?null:i);if(angle===null)exploreLanding();else explorationView(i);levelControls();return}
+ if(mode==='characterTour'){characterTourView();return}
  if(mode==='wheelHelp'){wheelHelpView();return}
  if(mode==='tour'){tourView();return}
  if(mode==='shades'){shadesView();return}
@@ -2277,6 +2339,7 @@ document.onkeydown=e=>{
 const arrivalParams=new URLSearchParams(location.search);
 const requestedView=arrivalParams.get('view');
 if(requestedView==='tour'){activeTutorial=1;mode='tour';slide=0;}
+if(requestedView==='character'){activeTutorial=4;mode='characterTour';}
 if(requestedView==='guides')explorePanel='guides';
 const arrival=arrivalParams.get('virtue');
 const relationship=arrivalParams.get('compare');
